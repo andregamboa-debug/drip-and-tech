@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drip & Tech</title>
+<meta name="claude:search" content="Tienda virtual Drip & Tech de ropa urbana y tecnología original a precios bajos, con audífonos en 3D que giran y se mueven al hacer scroll, deslizamiento suave y textos que aparecen animados. Tiene paneles horizontales de productos, tarjetas con efecto de inclinación 3D, cinta de texto en movimiento, carrito y pedido por WhatsApp. Estilo de landing premium oscura con brillos naranja y azul.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06060a;--ink:#ffffff;--soft:#c3c6d4;--mute:#8a8ea0;--glass:rgba(255,255,255,.06);--edge:rgba(255,255,255,.12);--or:#ff7a1a;--bl:#4f7cff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;font-weight:700;line-height:1.02;margin:0;letter-spacing:-.03em;color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#fb3d{display:none;position:absolute;z-index:0;right:6%;top:22vh;width:min(440px,38vw);filter:drop-shadow(0 0 60px rgba(255,122,26,.35));pointer-events:none}
+.nogl #fb3d{display:block}
+@media(max-width:760px){#fb3d{right:50%;transform:translateX(50%);top:100px;width:62vw}}
+main,nav,footer{position:relative;z-index:1}
+.line{display:block;overflow:hidden;padding-bottom:.06em}.line>span{display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<svg id="fb3d" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4c58"/><stop offset="1" stop-color="#14151b"/></linearGradient></defs><path d="M40 112a60 60 0 0 1 120 0" fill="none" stroke="url(#fbg)" stroke-width="14" stroke-linecap="round"/><path d="M47 108a53 53 0 0 1 106 0" fill="none" stroke="#d9dbe4" stroke-width="3"/><rect x="20" y="98" width="42" height="72" rx="20" fill="url(#fbg)"/><rect x="138" y="98" width="42" height="72" rx="20" fill="url(#fbg)"/><circle cx="41" cy="134" r="14" fill="none" stroke="#ff7a1a" stroke-width="2.5"/><circle cx="159" cy="134" r="14" fill="none" stroke="#ff7a1a" stroke-width="2.5"/></svg>
+
+<style>
+nav{position:fixed;inset:14px 0 auto;z-index:30}
+nav .bar{max-width:1240px;margin:0 auto;padding:0 22px}
+nav .in{display:flex;align-items:center;gap:20px;height:62px;padding:0 10px 0 20px;border-radius:999px;background:rgba(12,12,18,.55);border:1px solid var(--edge);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.logo{display:flex;align-items:center;gap:9px;font:700 20px "Space Grotesk",sans-serif;color:#fff;text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--or)}
+.links{display:flex;gap:26px;margin-left:auto}
+.links a{color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;transition:color .2s}
+.links a:hover{color:#fff}
+.cartbtn{height:44px;padding:0 8px 0 18px;border-radius:999px;background:#fff;color:#07070b;font-weight:700;display:flex;align-items:center;gap:10px;font-size:15px}
+.cartbtn span{background:var(--or);color:#fff;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:13px}
+@media(max-width:760px){.links{display:none}.cartbtn{margin-left:auto}}
+</style>
+<nav>
+  <div class="bar"><div class="in">
+    <a class="logo" href="#inicio"><svg width="20" height="24" viewBox="0 0 26 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb066"/><stop offset="1" stop-color="#ff5a1a"/></linearGradient></defs><path d="M13 1S2 13 2 19a11 11 0 0 0 22 0C24 13 13 1 13 1z" fill="url(#lg)"/><path d="M14 10l-5 10h4l-1 6 5-10h-4z" fill="#07070b"/></svg>Drip <b>&amp;</b> Tech</a>
+    <div class="links"><a href="#inicio">Inicio</a><a href="#sonido">Tecnología</a><a href="#drops">Drops</a><a href="#tienda">Tienda</a></div>
+    <button class="cartbtn" id="openCart" aria-label="Abrir carrito">Carrito <span id="count">0</span></button>
+  </div></div>
+</nav>
+
+<main>
+<style>
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;background:radial-gradient(60% 50% at 50% 42%,rgba(255,122,26,.16),transparent 70%)}
+.hero .wrap{width:100%}
+.hero .copy{max-width:640px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);font-size:14px;font-weight:600;color:#fff;margin-bottom:22px;backdrop-filter:blur(10px)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.hero h1{font-size:clamp(50px,8vw,112px)}
+.hero p{font-size:19px;color:var(--soft);max-width:28em;margin:18px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{height:56px;padding:0 28px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:linear-gradient(135deg,#ffa24d,#ff5a1a);color:#fff;box-shadow:0 10px 40px -10px #ff7a1a}
+.btn.glass{background:var(--glass);border:1px solid var(--edge);color:#fff;backdrop-filter:blur(10px)}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.stats>div{padding:12px 18px;border-radius:16px;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(10px)}
+.stats b{display:block;font:700 26px "Space Grotesk",sans-serif;color:#fff;line-height:1.2}
+.stats span{color:var(--mute);font-size:14px}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.5);border-radius:20px}
+.cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s infinite}
+@keyframes cue{60%{transform:translateY(12px);opacity:0}}
+@media(max-width:760px){.hero{align-items:flex-end;padding-top:44vh;padding-bottom:80px}.cue{display:none}}
+</style>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="copy">
+      <div class="pill rv"><i></i>Nuevo drop disponible</div>
+      <h1 class="split">Original.<br>Sin drama.</h1>
+      <p class="rv">Zapatillas, ropa urbana y tecnología 100% original, a precios que te van a hacer dudar. Lo comprobamos en cámara, pieza por pieza.</p>
+      <div class="btns rv"><a class="btn main" href="#tienda">Comprar ahora →</a><a class="btn glass" href="#original">¿Cómo sé que es original?</a></div>
+      <div class="stats rv"><div><b>100%</b><span>Original</span></div><div><b>-40%</b><span>Hasta en precio</span></div><div><b>x2</b><span>Garantía</span></div></div>
+    </div>
+  </div>
+  <div class="cue" aria-hidden="true"></div>
+</section>
+
+<style>
+.feat{min-height:100svh;display:flex;align-items:center;padding:100px 0}
+.feat .wrap{width:100%}
+.ftxt{max-width:520px}
+.feat.r .ftxt{margin-left:auto}
+.feat .wrap{position:relative}
+.fimg{display:none;position:absolute;top:50%;transform:translateY(-50%);width:min(380px,36vw);right:4%;filter:drop-shadow(0 0 60px rgba(79,124,255,.35))}
+.feat.r .fimg{right:auto;left:4%}
+.nogl .fimg{display:block}
+.fphoto{aspect-ratio:1;border-radius:32px;background:radial-gradient(80% 70% at 50% 45%,#fff,#dfe1ea);display:grid;place-items:center}.fphoto img{width:84%;mix-blend-mode:multiply}
+@media(max-width:760px){.nogl .fimg{position:static;transform:none;width:60%;margin:0 auto 24px}}
+.kicker{color:var(--or);font-weight:700;font-size:15px;margin-bottom:14px}
+.feat h2{font-size:clamp(42px,6vw,84px)}
+.feat p{color:var(--soft);font-size:19px;margin:20px 0 26px}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.spec{padding:16px;border-radius:18px;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(12px)}
+.spec b{display:block;font:700 26px "Space Grotesk",sans-serif}
+.spec span{color:var(--mute);font-size:13px}
+</style>
+<section class="feat" id="sonido">
+  <div class="wrap"><div class="fimg" data-icon="phone" data-c="#c9cbd6" data-img="c5"></div><div class="ftxt">
+    <div class="kicker rv">Tecnología verificada</div>
+    <h2 class="split">Tu próximo equipo, sin pagar de más.</h2>
+    <p class="rv">iPhone, Galaxy, Pixel, MacBook, iPad, AirPods, PlayStation y Switch. Reacondicionados, revisados uno por uno y con garantía.</p>
+    <div class="specs rv"><div class="spec"><b>iPhone</b><span>y Galaxy</span></div><div class="spec"><b>MacBook</b><span>y gamer</span></div><div class="spec"><b>PS5</b><span>y Switch</span></div></div>
+  </div></div>
+</section>
+<section class="feat r">
+  <div class="wrap"><div class="fimg" data-icon="sneaker" data-c="#e8344a" data-img="z8"></div><div class="ftxt">
+    <div class="kicker rv">Sneakers y streetwear</div>
+    <h2 class="split">El drip que buscabas.</h2>
+    <p class="rv">Nike, Jordan, YZY, Supreme, The North Face y Arc'teryx. Elige tu talla y pide todo en un solo mensaje.</p>
+    <a class="btn main rv" href="#drops">Ver los drops →</a>
+  </div></div>
+</section>
+
+<style>
+.marq{padding:26px 0;border-block:1px solid var(--edge);background:rgba(6,6,10,.7);backdrop-filter:blur(8px);overflow:hidden}
+.mtrack{display:flex;width:max-content;animation:mq 26s linear infinite}
+.mtrack span{font:700 clamp(30px,5vw,60px) "Space Grotesk",sans-serif;letter-spacing:-.02em;padding-right:40px;white-space:nowrap;color:#fff}
+.mtrack span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
+
+<style>
+#drops{position:relative;background:linear-gradient(180deg,rgba(6,6,10,.85),#06060a)}
+.hpin{height:100svh;display:flex;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory}
+.anim .hpin{overflow:hidden;scroll-snap-type:none}
+.dcard,.hintro{scroll-snap-align:start}
+.htrack{display:flex;gap:26px;padding:0 22px 0 max(22px,calc((100vw - 1240px)/2 + 22px));will-change:transform}
+.hintro{flex:0 0 min(420px,80vw);display:flex;flex-direction:column;justify-content:center}
+.hintro h2{font-size:clamp(46px,6vw,88px)}
+.hintro p{color:var(--soft);margin:18px 0 0}
+.hintro small{color:var(--mute);font-size:13px;margin-top:10px}
+.dcard{flex:0 0 min(440px,82vw);height:min(560px,70svh);border-radius:30px;position:relative;overflow:hidden;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--edge);transform-style:preserve-3d}
+.dcard .num{position:absolute;top:18px;left:24px;font:700 clamp(90px,12vw,160px) "Space Grotesk",sans-serif;letter-spacing:-.06em;line-height:1;color:rgba(255,255,255,.14)}
+.dcard .art{position:absolute;inset:8% 8% 34%;display:grid;place-items:center}
+.dcard .art svg{width:72%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.dcard .art img{width:86%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.dcard,.dcard h3{color:#0b0b10}
+.dcard .num{color:rgba(0,0,0,.08)!important}
+.dcard p{color:rgba(0,0,0,.65)!important}
+.dcard .drow s{color:rgba(0,0,0,.45)}
+.dcard .dbtn{background:#0b0b10;color:#fff}
+.dcard h3{font-size:32px}
+.dcard p{color:rgba(255,255,255,.8);margin:6px 0 16px;font-size:16px}
+.drow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.drow b{font:700 28px "Space Grotesk",sans-serif}
+.drow s{color:rgba(255,255,255,.6)}
+.dbtn{margin-left:auto;height:46px;padding:0 20px;border-radius:999px;background:#fff;color:#07070b;font-weight:700}
+.dbtn.ok,.add.ok{background:#3ddc84;color:#07070b}
+</style>
+<section id="drops">
+  <div class="hpin" id="hpin">
+    <div class="htrack" id="htrack">
+      <div class="hintro"><h2>Drops de la semana</h2><p>Lotes cortos de outlets y liquidaciones. Cuando se acaban, se acaban.</p><small>Productos y precios de ejemplo.</small></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#original{padding:120px 0;background:#06060a}
+.ohead{max-width:760px;margin-bottom:50px}
+.ohead h2{font-size:clamp(42px,6vw,84px)}
+.ohead p{color:var(--soft);font-size:19px;margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.step{position:relative;padding:28px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--edge);overflow:hidden}
+.step::before{content:"";position:absolute;width:160px;height:160px;right:-50px;top:-50px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,26,.35),transparent 70%)}
+.step .n{font:700 15px "Space Grotesk",sans-serif;color:var(--or);margin-bottom:40px}
+.step h3{font-size:26px;margin-bottom:10px}
+.step p{margin:0;color:var(--soft)}
+</style>
+<section id="original"><div class="wrap">
+  <div class="ohead"><div class="kicker rv">Verificación</div><h2 class="split">¿Tan barato y original? Te lo demostramos.</h2><p class="rv">Compramos por volumen en outlets y liquidaciones, y te pasamos el ahorro. Para que no tengas que creernos, cada compra viene con pruebas.</p></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+#tienda{padding:110px 0 90px;background:#06060a}
+.thead{margin-bottom:26px}
+.thead h2{font-size:clamp(42px,6vw,84px)}
+.thead p{color:var(--mute);margin:8px 0 0;font-size:14px}
+.cats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px 12px;border-radius:18px;background:var(--glass);border:1px solid var(--edge);color:#fff;font-weight:700;font-size:13px;transition:background .2s,border-color .2s}
+.cimg{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}.cimg img{width:86%;height:86%;object-fit:contain}
+.cat small{color:var(--mute);font-weight:600;font-size:11px}
+.cat[aria-pressed=true]{background:#fff;color:#07070b;border-color:#fff}
+.cat[aria-pressed=true] small{color:#55586a}
+@media(max-width:1100px){.cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cat{flex:0 0 100px;scroll-snap-align:start}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.search,.sort{height:46px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:#fff;padding:0 20px;font:16px Manrope,sans-serif}
+.search{flex:1 1 240px}.sort option{color:#000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:18px;align-items:stretch}
+.card{border-radius:24px;padding:10px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--edge);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.card:hover{border-color:rgba(255,122,26,.55)}
+.pic{border-radius:18px;aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(80% 70% at 50% 45%,#ffffff,#e4e5ec);cursor:pointer;border:0;padding:0;width:100%}
+.pic img{width:86%;height:86%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .pic img{transform:scale(1.06) translateY(-3px)}
+.pic svg{width:70%;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 14px 14px rgba(0,0,0,.22))}
+.card:hover .pic svg{transform:scale(1.07) translateY(-4px) rotate(-3deg)}
+.fav{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:#07070b;z-index:2}
+.fav svg{width:20px;height:20px}
+.fav[aria-pressed=true]{color:#ff3b5c}
+.badge{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);color:#07070b;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;pointer-events:none}
+.off{position:absolute;top:12px;left:12px;background:#07070b;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;pointer-events:none}
+.card h3{font-size:18px;line-height:1.2;margin:14px 6px 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.cond{font-size:13px;font-weight:600;margin:0 6px;color:#3ddc84}
+.cond.re{color:#7aa2ff}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin:8px 6px 14px}
+.price b{font:700 24px "Space Grotesk",sans-serif}
+.price s{color:var(--mute);font-size:14px}
+.add{margin-top:auto;height:46px;border-radius:999px;background:#fff;color:#07070b;font-weight:700;transition:background .2s}
+.add:hover{background:#ffe2cc}
+.more{display:flex;justify-content:center;margin-top:30px}
+.more button{height:52px;padding:0 30px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);color:#fff;font-weight:700}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:7px;border-radius:20px}.pic{border-radius:14px}.card h3{font-size:15px;margin:10px 4px 3px}.cond{font-size:12px;margin:0 4px}.price{margin:6px 4px 10px}.price b{font-size:19px}.price s{font-size:12px}.add{height:42px;font-size:13px}.fav{width:34px;height:34px;top:6px;right:6px}.badge{font-size:10px;padding:4px 8px;left:6px;bottom:6px}.off{font-size:11px;top:8px;left:8px;padding:3px 8px}}
+</style>
+<section id="tienda"><div class="wrap">
+  <div class="thead"><h2 class="split">Toda la tienda</h2><p>Precios de referencia convertidos de dólares a soles. Ajústalos a tus precios finales.</p></div>
+  <div class="cats" id="cats"></div>
+  <div class="tools">
+    <input class="search" id="q" type="search" placeholder="Buscar iPhone, Jordan, PS5…" aria-label="Buscar productos">
+    <select class="sort" id="cond" aria-label="Estado"><option value="">Nuevos y reacondicionados</option><option value="nuevo">Solo nuevos</option><option value="re">Solo reacondicionados</option></select>
+    <select class="sort" id="sort" aria-label="Ordenar"><option value="pop">Destacados</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="fav">Mis favoritos primero</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="more" id="more"><button id="moreBtn">Ver más productos</button></div>
+</div></section>
+
+<style>
+.promise{padding:110px 0;text-align:center;background:radial-gradient(60% 80% at 50% 100%,rgba(255,122,26,.35),transparent 70%),#06060a}
+.promise h2{font-size:clamp(44px,7vw,100px);max-width:12em;margin:0 auto}
+.promise p{color:var(--soft);font-size:19px;margin:20px auto 30px;max-width:30em}
+#faq{padding:40px 0 100px;background:#06060a}
+#faq .wrap{max-width:860px}
+#faq h2{font-size:clamp(36px,5vw,60px);margin-bottom:20px}
+details{border-bottom:1px solid var(--edge);padding:20px 0}
+summary{font-weight:700;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;color:#fff}
+summary::after{content:"+";color:var(--or);font-size:26px;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--soft);margin:12px 0 0}
+footer{background:#06060a;border-top:1px solid var(--edge);padding:34px 0;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+</style>
+<section class="promise"><div class="wrap">
+  <h2 class="split">Si no es original, te devolvemos el doble.</h2>
+  <p class="rv">Nuestra garantía va en cada pedido. Sin letra chica, sin cuentos.</p>
+  <a class="btn main rv" href="#tienda">Empezar a comprar →</a>
+</div></section>
+<section id="faq"><div class="wrap"><h2>Preguntas frecuentes</h2><div id="faqs"></div></div></section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#inicio">Drip <b>&amp;</b> Tech</a><span>Lima, Perú · Pedidos por WhatsApp · @dripandtech.pe</span></div></footer>
+
+<style>
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:10px;right:10px;bottom:10px;width:min(420px,calc(100% - 20px));border-radius:26px;background:rgba(16,16,22,.92);border:1px solid var(--edge);backdrop-filter:blur(20px);z-index:50;transform:translateX(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;overflow:hidden}
+.drawer.on{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--edge)}
+.dhead h2{font-size:28px}
+.x{width:44px;height:44px;border-radius:50%;background:var(--glass);color:#fff;font-size:22px;border:1px solid var(--edge)}
+.items{flex:1;overflow-y:auto;padding:4px 22px}
+.item{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--edge)}
+.thumb{width:62px;height:62px;border-radius:14px;display:grid;place-items:center;overflow:hidden}.thumb svg{width:70%}.thumb img{width:90%;height:90%;object-fit:contain;mix-blend-mode:multiply}
+.item h3{font-size:16px}
+.item small{color:var(--mute)}
+.qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{width:32px;height:32px;border-radius:50%;background:var(--glass);color:#fff;font-weight:700;border:1px solid var(--edge)}
+.rm{background:none;color:var(--mute);text-decoration:underline;font-size:14px;padding:6px}
+.dfoot{padding:18px 22px;border-top:1px solid var(--edge)}
+.field{width:100%;height:48px;border-radius:14px;border:1px solid var(--edge);background:var(--glass);color:#fff;padding:0 16px;font:16px Manrope,sans-serif;margin-bottom:10px}
+.total{display:flex;justify-content:space-between;font:700 24px "Space Grotesk",sans-serif;margin:6px 0 14px}
+.wa{width:100%;height:54px;border-radius:999px;background:linear-gradient(135deg,#3ddc84,#1fae5b);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;box-shadow:0 10px 30px -10px #1fae5b}
+.wa[aria-disabled=true]{opacity:.4;pointer-events:none}
+.hint{font-size:13px;color:var(--mute);text-align:center;margin:10px 0 0}
+.vacio{text-align:center;color:var(--mute);padding:40px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:#fff;color:#07070b;padding:13px 22px;border-radius:999px;font-weight:700;z-index:60;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.toast.on{transform:translate(-50%,0)}
+</style>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito de compras" aria-hidden="true">
+  <div class="dhead"><h2>Tu carrito</h2><button class="x" id="closeCart" aria-label="Cerrar carrito">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="dfoot">
+    <input class="field" id="nombre" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="name">
+    <input class="field" id="distrito" placeholder="Distrito de entrega" aria-label="Distrito de entrega">
+    <div class="total"><span>Total</span><span id="total">S/ 0.00</span></div>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Pedir por WhatsApp</a>
+    <p class="hint">Se abre WhatsApp con tu pedido listo para enviar.</p>
+  </div>
+</aside>
+<style>
+.modal{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.on{opacity:1;pointer-events:auto}
+.mbox{width:min(860px,100%);max-height:calc(100svh - 32px);overflow:auto;border-radius:28px;background:#111118;border:1px solid var(--edge);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);transform:translateY(24px) scale(.97);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.modal.on .mbox{transform:none}
+.mpic{background:radial-gradient(80% 70% at 50% 45%,#fff,#e4e5ec);display:grid;place-items:center;min-height:320px}
+.mpic img{width:82%;max-height:420px;object-fit:contain;mix-blend-mode:multiply}
+.mpic svg{width:72%;filter:drop-shadow(0 20px 20px rgba(0,0,0,.25))}
+.minfo{padding:28px;display:flex;flex-direction:column;gap:14px;position:relative}
+.minfo h2{font-size:clamp(24px,3vw,34px);padding-right:44px}
+.minfo .x{position:absolute;top:16px;right:16px}
+.minfo .cond{margin:0}
+.mprice{display:flex;align-items:baseline;gap:10px}
+.mprice b{font:700 34px "Space Grotesk",sans-serif}
+.mprice s{color:var(--mute)}
+.mdesc{color:var(--soft);margin:0}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:8px;margin-top:8px}
+.sizes button{height:46px;border-radius:12px;background:var(--glass);border:1px solid var(--edge);color:#fff;font-weight:700}
+.sizes button[aria-pressed=true]{background:#fff;color:#07070b}
+.slabel{font-weight:700;font-size:14px}
+.slabel span{color:var(--or);font-weight:600}
+.mperks{display:grid;gap:6px;color:var(--soft);font-size:14px;margin:0;padding:0;list-style:none}
+.mperks li::before{content:"✓ ";color:#3ddc84;font-weight:700}
+.madd{height:54px;border-radius:999px;background:linear-gradient(135deg,#ffa24d,#ff5a1a);color:#fff;font-weight:700;font-size:16px;margin-top:auto}
+@media(max-width:700px){.mbox{grid-template-columns:minmax(0,1fr)}.mpic{min-height:220px}.minfo{padding:22px}}
+</style>
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="mbox">
+    <div class="mpic" id="mpic"></div>
+    <div class="minfo">
+      <button class="x" id="mclose" aria-label="Cerrar">×</button>
+      <div class="cond" id="mcond"></div>
+      <h2 id="mtitle"></h2>
+      <div class="mprice" id="mprice"></div>
+      <p class="mdesc" id="mdesc"></p>
+      <div id="msizes"></div>
+      <ul class="mperks"><li>Sello de fábrica o certificado de revisión</li><li>Código verificable en la web de la marca</li><li>Garantía doble si no es original</li></ul>
+      <button class="madd" id="madd">Agregar al carrito</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+  // ====== CONFIGURA AQUÍ ======
+  const WHATSAPP = "51999999999"; // tu número con 51 adelante, sin + ni espacios
+  // =============================
+
+  // ---------- Ilustraciones de producto (c = color principal) ----------
+  const sh = '<ellipse cx="60" cy="92" rx="40" ry="4" fill="#000" opacity=".12"/>';
+  const ART = {
+    sneaker:c=>`<svg viewBox="0 0 120 100">${sh}<path d="M10 72V48q0-12 12-14l14-2q6 8 18 6l8-2q10 10 30 14 20 4 20 16v6z" fill="${c}"/><path d="M52 38l6-18q4-3 7 1l-3 17z" fill="${c}" stroke="#000" stroke-opacity=".15"/><path d="M10 50q10-2 18 2" stroke="#000" stroke-opacity=".2" stroke-width="2" fill="none"/><path d="M58 40l8 6M64 38l8 7M70 40l7 7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M22 62q30-14 64-4" stroke="#fff" stroke-width="4" fill="none" opacity=".8" stroke-linecap="round"/><path d="M8 70h106q2 10-8 11H16q-9 0-8-11z" fill="#f7f7f9" stroke="#d5d6de"/><path d="M96 56q14 2 16 12" stroke="#000" stroke-opacity=".15" stroke-width="2" fill="none"/></svg>`,
+    slide:c=>`<svg viewBox="0 0 120 100">${sh}<path d="M10 70q0-8 10-8h80q10 0 10 8v4q0 6-8 6H18q-8 0-8-6z" fill="${c}"/><path d="M30 64q2-20 30-22 28 2 30 22z" fill="${c}" stroke="#fff" stroke-opacity=".25"/><path d="M40 52h40M36 58h48" stroke="#fff" stroke-opacity=".3" stroke-width="2.5"/></svg>`,
+    boot:c=>`<svg viewBox="0 0 120 100">${sh}<path d="M30 12h36v46l30 8q12 4 10 14H22V28q0-16 8-16z" fill="${c}"/><rect x="28" y="10" width="40" height="10" rx="5" fill="#3a2a1a"/><path d="M42 26h14M42 36h14M42 46h14" stroke="#3a2a1a" stroke-width="2.5"/><rect x="20" y="80" width="88" height="9" rx="3" fill="#3a2a1a"/></svg>`,
+    hoodie:c=>`<svg viewBox="0 0 100 100"><path d="M36 10q14-6 28 0l26 18-8 22-8-4v46H26V46l-8 4-8-22z" fill="${c}"/><path d="M38 12q12 22 24 0" fill="#000" opacity=".18"/><rect x="34" y="62" width="32" height="14" rx="4" fill="#000" opacity=".12"/><path d="M46 26v16M54 26v16" stroke="#fff" stroke-width="2.4" opacity=".8"/></svg>`,
+    puffer:c=>`<svg viewBox="0 0 100 100"><path d="M34 10h32l24 20-8 24-6-4v42H24V50l-6 4-8-24z" fill="${c}"/><path d="M24 34h52M24 50h52M24 66h52M24 82h52" stroke="#fff" stroke-opacity=".18" stroke-width="3"/><path d="M50 12v80" stroke="#fff" stroke-opacity=".35" stroke-width="2"/></svg>`,
+    tee:c=>`<svg viewBox="0 0 100 100"><path d="M34 14l-24 12 8 18 10-4v48h44V40l10 4 8-18-24-12c-2 8-8 12-16 12s-14-4-16-12z" fill="${c}"/><rect x="40" y="44" width="20" height="16" rx="2" fill="#fff" opacity=".85"/></svg>`,
+    jersey:c=>`<svg viewBox="0 0 100 100"><defs><clipPath id="jc"><path d="M34 14l-24 12 8 18 10-4v48h44V40l10 4 8-18-24-12c-2 8-8 12-16 12s-14-4-16-12z"/></clipPath></defs><g clip-path="url(#jc)"><rect width="100" height="100" fill="#fff"/><rect x="28" width="10" height="100" fill="${c}"/><rect x="45" width="10" height="100" fill="${c}"/><rect x="62" width="10" height="100" fill="${c}"/></g><text x="50" y="64" text-anchor="middle" font:"" font-size="18" font-weight="700" fill="#1b2a5c" font-family="Space Grotesk,sans-serif">10</text></svg>`,
+    beanie:c=>`<svg viewBox="0 0 100 100"><path d="M18 70Q16 22 50 20Q84 22 82 70Z" fill="${c}"/><rect x="14" y="64" width="72" height="18" rx="6" fill="${c}"/><path d="M14 70h72M14 76h72" stroke="#000" stroke-opacity=".15" stroke-width="2"/><path d="M34 44q16-12 32 0" stroke="#000" stroke-opacity=".25" stroke-width="2.5" fill="none"/></svg>`,
+    backpack:c=>`<svg viewBox="0 0 100 100"><path d="M38 14q12-10 24 0" stroke="${c}" stroke-width="5" fill="none"/><rect x="24" y="18" width="52" height="72" rx="18" fill="${c}"/><rect x="32" y="56" width="36" height="24" rx="8" fill="#000" opacity=".14"/><path d="M32 44h36" stroke="#fff" stroke-opacity=".5" stroke-width="2.5"/></svg>`,
+    watch:c=>`<svg viewBox="0 0 100 100"><rect x="34" y="4" width="32" height="92" rx="10" fill="${c}"/><circle cx="50" cy="50" r="27" fill="${c}"/><circle cx="50" cy="50" r="27" fill="#000" opacity=".18"/><circle cx="50" cy="50" r="20" fill="#14151b"/><path d="M50 50V36M50 50l9 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><rect x="76" y="44" width="6" height="12" rx="2" fill="${c}"/></svg>`,
+    phone:c=>`<svg viewBox="0 0 100 100"><rect x="28" y="4" width="44" height="92" rx="10" fill="${c}"/><rect x="31" y="7" width="38" height="86" rx="8" fill="#14151b"/><path d="M31 60Q50 30 69 44V86q0 7-7 7H38q-7 0-7-7z" fill="#5b7dff" opacity=".9"/><path d="M31 30Q50 50 69 20" stroke="#ff7a1a" stroke-width="5" fill="none" opacity=".8"/><circle cx="50" cy="12" r="2" fill="#000"/></svg>`,
+    laptop:c=>`<svg viewBox="0 0 120 100"><rect x="20" y="16" width="80" height="54" rx="4" fill="${c}"/><rect x="24" y="20" width="72" height="46" rx="2" fill="#14151b"/><path d="M24 58Q50 26 96 40V66H24z" fill="#3a5bff" opacity=".85"/><path d="M24 44Q60 60 96 30" stroke="#ff7a1a" stroke-width="3" fill="none" opacity=".8"/><path d="M8 72h104l-6 8H14z" fill="${c}"/><rect x="50" y="72" width="20" height="3" rx="1.5" fill="#000" opacity=".2"/></svg>`,
+    tablet:c=>`<svg viewBox="0 0 100 100"><rect x="16" y="8" width="68" height="86" rx="8" fill="${c}"/><rect x="20" y="12" width="60" height="78" rx="4" fill="#14151b"/><path d="M20 70L50 30l30 40v20H20z" fill="#ff7a1a" opacity=".85"/><path d="M20 90L46 50l34 40z" fill="#5b7dff"/></svg>`,
+    audif:c=>`<svg viewBox="0 0 100 100"><path d="M18 58a32 32 0 0 1 64 0" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/><rect x="9" y="50" width="22" height="36" rx="10" fill="${c}"/><rect x="69" y="50" width="22" height="36" rx="10" fill="${c}"/><circle cx="20" cy="68" r="3.5" fill="#ff7a1a"/><circle cx="80" cy="68" r="3.5" fill="#ff7a1a"/></svg>`,
+    buds:c=>`<svg viewBox="0 0 100 100"><rect x="18" y="44" width="64" height="40" rx="20" fill="${c}" stroke="#d5d6de"/><line x1="18" y1="58" x2="82" y2="58" stroke="#bbbdc9" stroke-width="2"/><circle cx="50" cy="71" r="3" fill="#3ddc84"/><path d="M34 14c-8 0-12 6-12 12s4 10 10 10l4 14h6V20c0-4-4-6-8-6zM66 14c8 0 12 6 12 12s-4 10-10 10l-4 14h-6V20c0-4 4-6 8-6z" fill="${c}" stroke="#d5d6de"/></svg>`,
+    speaker:c=>`<svg viewBox="0 0 100 100"><rect x="12" y="28" width="76" height="52" rx="20" fill="${c}"/><circle cx="50" cy="54" r="16" fill="#000" opacity=".35"/><circle cx="50" cy="54" r="6" fill="#ff7a1a"/><rect x="40" y="20" width="20" height="10" rx="4" fill="${c}"/></svg>`
+  };
+  ART.swatch = c=>`<svg viewBox="0 0 100 100"><rect x="34" y="2" width="32" height="96" rx="10" fill="${c}"/><rect x="22" y="24" width="56" height="54" rx="16" fill="#cfd1d8"/><rect x="26" y="28" width="48" height="46" rx="12" fill="#101115"/><text x="50" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Space Grotesk,sans-serif">10:09</text><rect x="78" y="40" width="5" height="14" rx="2" fill="#ff7a1a"/></svg>`;
+  ART.console = c=>`<svg viewBox="0 0 120 100">${sh}<path d="M40 8h22v80H40z" fill="#14151a"/><path d="M28 10q12-4 14 0v78H30q-6-30-2-78zM62 10q12-4 16 0 6 40-2 78H62z" fill="${c}" stroke="#d0d2da"/><path d="M84 66q6-8 14-6l8 2q8 2 8 12l-2 8q-2 6-8 2l-6-6h-8l-6 6q-6 4-8-2l-2-8q0-6 10-8z" fill="${c}" stroke="#c4c6cf"/><circle cx="93" cy="72" r="2.5" fill="#14151a"/><circle cx="105" cy="72" r="2.5" fill="#14151a"/></svg>`;
+  ART.handheld = c=>`<svg viewBox="0 0 120 100">${sh}<rect x="6" y="30" width="20" height="44" rx="10" fill="${c}"/><rect x="94" y="30" width="20" height="44" rx="10" fill="${c}"/><rect x="24" y="30" width="72" height="44" rx="4" fill="#202127"/><rect x="28" y="34" width="64" height="36" rx="2" fill="#3a5bff"/><path d="M28 62Q60 40 92 54V70H28z" fill="#ff7a1a" opacity=".85"/><circle cx="16" cy="44" r="4" fill="#000" opacity=".35"/><circle cx="104" cy="58" r="4" fill="#000" opacity=".35"/></svg>`;
+  // Fotos en la carpeta img/ (nombre = id del producto). Si un producto no tiene foto, se usa el dibujo.
+  const FOTOS = new Set("a1 a2 c1 c10 c11 c12 c2 c3 c4 c5 c6 c7 c8 c9 g1 g2 g3 g4 g5 g6 g8 l1 l10 l11 l12 l13 l14 l2 l3 l4 l5 l6 l7 l8 l9 r1 r2 r3 r4 r5 r6 r7 r8 r9 t1 t10 t2 t3 t4 t5 t6 t7 t8 t9 u1 u10 u2 u3 u4 u5 u6 u7 u8 u9 w1 w2 w3 w4 w5 z1 z10 z2 z3 z4 z5 z6 z7 z8 z9".split(" "));
+  const art = (p) => FOTOS.has(p.id) ? `<img src="img/${p.id}.jpg" alt="${p.name.replace(/"/g,"")}" loading="lazy" decoding="async">` : ART[p.icon](p.c);
+  const HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9.3-8.6C1 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1C21 4.5 23 8.2 21.3 11.4 19 15.6 12 20 12 20z"/></svg>';
+  const HEART_ON = HEART.replace('fill="none"','fill="currentColor"');
+
+  // ---------- Catálogo ----------
+  // Precios en DÓLARES tal como los ves en tu proveedor; la página los muestra en SOLES con este tipo de cambio:
+  const TC = 3.43; // ← actualízalo cuando cambie el dólar
+  const SNK = ["38","39","40","41","42","43","44"], ROPA = ["S","M","L","XL"];
+  // P(id, categoría, ícono, color, nombre, precio US$, precio anterior US$ o 0, "nuevo"|"re", envío exprés, destacado en drops)
+  const P = (id,cat,icon,c,name,usd,last,cond,express,drop) => ({id,cat,icon,c,name,usd,last,cond,express:!!express,drop:!!drop,
+    sizes: cat === "zapatillas" ? SNK : cat === "ropa" ? ROPA : [], price: Math.round(usd * TC), before: last ? Math.round(last * TC) : 0});
+  const PRODUCTS = [
+    P("z1","zapatillas","sneaker","#2a2b31","Nike Air Force 1 Low Travis Scott x Rockstar",187,286,"nuevo",1,1),
+    P("z2","zapatillas","sneaker","#f06fb0","Nike Ja 3 Espuma Rosa",104,127,"nuevo",1),
+    P("z3","zapatillas","sneaker","#1c1d22","Nike ST Charge Negro Rojo Brillante",91,138,"nuevo",1),
+    P("z4","zapatillas","sneaker","#b9c0d0","Nike ST Charge Cade Cunningham Detroit",120,152,"nuevo"),
+    P("z5","zapatillas","sneaker","#17181d","Nike Ja 4 Modo Oscuro",96,108,"nuevo"),
+    P("z6","zapatillas","sneaker","#d9f531","Nike Ja 3 Kool-Aid",103,143,"nuevo",1),
+    P("z7","zapatillas","sneaker","#7b8fb8","Nike Ja 4 Mandíbulas",87,0,"nuevo"),
+    P("z8","zapatillas","sneaker","#e2401f","Nike Ja 3 Animal Pack Tigre",80,83,"nuevo"),
+    P("z9","zapatillas","slide","#1c1d22","Sandalias Nike Mind 001 Negras Cromadas",80,0,"nuevo",1),
+    P("z10","zapatillas","slide","#2a2b31","YZY Slide Negro",60,0,"nuevo",1),
+    P("r1","ropa","puffer","#15161b","Casaca The North Face Nuptse Retro",199,0,"nuevo",1,1),
+    P("r2","ropa","puffer","#5d6b3c","Casaca polar Supreme x The North Face Camo",368,0,"nuevo",1),
+    P("r3","ropa","hoodie","#f2f2f4","Polera Supreme Box Logo Blanca",187,0,"nuevo",1),
+    P("r4","ropa","hoodie","#9a9aa2","Polera Supreme Box Logo Gris",192,0,"nuevo",1),
+    P("r5","ropa","hoodie","#8e8e94","Polera con capucha y pedrería",90,0,"nuevo",1),
+    P("r6","ropa","hoodie","#1d1e23","Polera de forro polar Negra",67,0,"nuevo",1),
+    P("r7","ropa","hoodie","#c9cacf","Polera de forro polar Gris",67,0,"nuevo",1),
+    P("r8","ropa","jersey","#7cc3ea","Camiseta auténtica Adidas Argentina",157,0,"nuevo"),
+    P("r9","ropa","tee","#121317","Polo Supreme Sith Negro",85,0,"nuevo"),
+    P("a1","accesorios","beanie","#d9d6cc","Gorro Arc'teryx Bird Crema",49,0,"nuevo",1),
+    P("a2","accesorios","beanie","#2f5a3a","Gorro Arc'teryx Bird Verde",49,0,"nuevo",1),
+    P("c1","celulares","phone","#c9cbd6","Samsung Galaxy S26 Ultra",701,0,"re"),
+    P("c2","celulares","phone","#b8bac6","Samsung Galaxy S25 Ultra",445,0,"re",1),
+    P("c3","celulares","phone","#6b6476","Samsung Galaxy S24 Ultra",414,0,"re"),
+    P("c4","celulares","phone","#2b2a30","Samsung Galaxy S22 Ultra",258,0,"re"),
+    P("c5","celulares","phone","#6a5547","iPhone 16 Pro Max",544,0,"re",1,1),
+    P("c6","celulares","phone","#3c3f46","iPhone 16 Pro",449,0,"re",1),
+    P("c7","celulares","phone","#4a4d57","iPhone 15 Pro Max",418,0,"re"),
+    P("c8","celulares","phone","#5b4a78","iPhone 14 Pro Max",330,0,"re"),
+    P("c9","celulares","phone","#b9cbb4","Google Pixel 11 Pro",588,0,"re"),
+    P("c10","celulares","phone","#b9cbb4","Google Pixel 10 Pro XL",485,0,"re"),
+    P("c11","celulares","phone","#c3d3bd","Google Pixel 10 Pro",402,0,"re"),
+    P("c12","celulares","phone","#3f4a46","Google Pixel 9 Pro XL",380,0,"re"),
+    P("l1","laptops","laptop","#2c3442","MacBook Air",348,0,"re",1),
+    P("l2","laptops","laptop","#3a3b40","MacBook Pro",418,0,"re",1),
+    P("l3","laptops","laptop","#a4a7b0","Dell Latitude 5420",237,0,"re"),
+    P("l4","laptops","laptop","#9ea1aa","Dell Latitude 5430",258,0,"re"),
+    P("l5","laptops","laptop","#a4a7b0","Dell Latitude 5520",309,0,"re"),
+    P("l6","laptops","laptop","#3c5a8a","Lenovo IdeaPad 3 15.6\"",258,0,"re"),
+    P("l7","laptops","laptop","#2d2e34","Google Pixelbook Go",185,0,"re"),
+    P("l8","laptops","laptop","#c9cbd3","Google Pixelbook",276,0,"re"),
+    P("l9","laptops","laptop","#4a4b52","Dell Latitude 5400 Chromebook",257,0,"re"),
+    P("l10","laptops","laptop","#cfc8bf","Lenovo Chromebook Plus 14\"",536,0,"re"),
+    P("l11","laptops","laptop","#202127","Asus ROG Strix G17",1904,0,"re"),
+    P("l12","laptops","laptop","#18191d","Razer Blade 15\"",1302,0,"re"),
+    P("l13","laptops","laptop","#26272d","Lenovo Legion Pro 7i 16\"",2395,0,"re"),
+    P("l14","laptops","tablet","#26272d","Asus ROG Flow Z13 (2025)",1597,0,"re"),
+    P("t1","tablets","tablet","#4b3b6b","iPad mini (6.ª generación)",268,0,"re",1),
+    P("t2","tablets","tablet","#3a3b44","iPad Air 2",42,0,"re"),
+    P("t3","tablets","tablet","#2d2e35","Samsung Galaxy Tab A11 Plus",195,0,"re"),
+    P("t4","tablets","tablet","#5a5c66","Samsung Galaxy Tab A9 Plus",133,0,"re"),
+    P("t5","tablets","tablet","#2a2b31","Samsung Galaxy Tab Active2 8.0",206,0,"re"),
+    P("t6","tablets","tablet","#3a3b44","Samsung Galaxy Tab E 8.0",37,0,"re"),
+    P("t7","tablets","tablet","#9ea1aa","Microsoft Surface Go 3",201,0,"re"),
+    P("t8","tablets","tablet","#9ea1aa","Microsoft Surface Go 2",141,0,"re"),
+    P("t9","tablets","tablet","#9ea1aa","Microsoft Surface Go",91,0,"re"),
+    P("t10","tablets","tablet","#b5b8c0","HP Elite X2 G2",1350,0,"re"),
+    P("w1","relojes","swatch","#c4b49a","Apple Watch Ultra 3 49 mm",407,0,"re",1),
+    P("w2","relojes","swatch","#c4b49a","Apple Watch Ultra 2 49 mm",258,0,"re",1),
+    P("w3","relojes","swatch","#7da0bf","Apple Watch Series 11 46 mm",242,0,"re"),
+    P("w4","relojes","watch","#eceef2","Samsung Galaxy Watch9",206,0,"re"),
+    P("w5","relojes","watch","#5f6b4e","Samsung Galaxy Watch7",93,0,"re"),
+    P("u1","audio","buds","#ffffff","AirPods Pro 3",124,0,"re",1),
+    P("u2","audio","buds","#ffffff","AirPods Pro 2",93,0,"re",1),
+    P("u3","audio","buds","#ffffff","AirPods Pro",67,0,"re"),
+    P("u4","audio","buds","#ffffff","AirPods (4.ª generación)",75,0,"re"),
+    P("u5","audio","buds","#ffffff","AirPods (2.ª generación)",60,0,"re"),
+    P("u6","audio","audif","#9fc3d6","AirPods Max USB-C",155,0,"re"),
+    P("u7","audio","audif","#c8b8e0","AirPods Max 2",351,0,"re"),
+    P("u8","audio","buds","#9a9ba3","Samsung Galaxy Buds3 Pro",62,0,"re"),
+    P("u9","audio","buds","#9a9ba3","Samsung Galaxy Buds3",60,0,"re"),
+    P("u10","audio","buds","#f1dccf","Samsung Galaxy Buds4 Pro",103,0,"re"),
+    P("g1","consolas","console","#f4f4f6","PlayStation 5 Pro (2024)",1067,0,"re",0,1),
+    P("g2","consolas","console","#f4f4f6","PlayStation 5 Estándar",598,0,"re",1),
+    P("g3","consolas","console","#17181c","Xbox Series X",732,0,"re"),
+    P("g4","consolas","handheld","#2a2b31","Nintendo Switch 2",389,0,"re",1),
+    P("g5","consolas","handheld","#e8443a","Nintendo Switch OLED",196,0,"re"),
+    P("g6","consolas","handheld","#3a7bd5","Nintendo Switch",160,0,"re"),
+    P("g7","consolas","handheld","#1d1e23","Steam Deck OLED",618,0,"re"),
+    P("g8","consolas","handheld","#f2f2f4","Lenovo Legion Go S",579,0,"re")
+  ];
+  const DESC = {zapatillas:"Zapatilla original con caja y etiquetas. Elige tu talla.",ropa:"Prenda original, nueva con etiquetas. Elige tu talla.",accesorios:"Accesorio original, nuevo.",celulares:"Equipo reacondicionado y probado: batería, cámaras y pantalla revisadas. Incluye garantía.",laptops:"Laptop reacondicionada y probada, con garantía.",tablets:"Tablet reacondicionada y probada, con garantía.",relojes:"Reloj inteligente reacondicionado y probado, con garantía.",audio:"Audio reacondicionado y probado, con garantía.",consolas:"Consola reacondicionada y probada, con garantía."};
+  PRODUCTS.forEach(p => p.desc = DESC[p.cat]);
+  const CATS = [["todo","Todo","z6"],["zapatillas","Zapatillas","z8"],["ropa","Ropa","r1"],["accesorios","Accesorios","a2"],["celulares","Celulares","c5"],["laptops","Laptops","l1"],["tablets","Tablets","t1"],["relojes","Relojes","w2"],["audio","Audio","u1"],["consolas","Consolas","g4"]];
+  const DROPBG = ["linear-gradient(150deg,#ffd9bd,#ff9b5c)","linear-gradient(150deg,#f1f2f7,#c9cdd9)","linear-gradient(150deg,#dfe6ff,#9fb2ff)","linear-gradient(150deg,#f4e7d6,#d6b892)"];
+
+  const STEPS = [["Unboxing en cámara","Abrimos cada lote en vivo, con el sello de fábrica intacto."],["Código verificable","Te enseñamos a validar el número de serie en la web de la marca."],["Fotos reales","Ves el producto exacto en foto y video antes de pagar."],["Garantía doble","Si no es original, te devolvemos el doble."]];
+  const FAQS = [["¿Por qué son tan baratos si son originales?","Compramos en liquidaciones, outlets y por volumen, y ganamos menos por producto para vender más."],["¿Qué significa reacondicionado?","Equipos revisados y probados uno por uno, que funcionan como nuevos y casi no tienen marcas de uso. Incluyen garantía."],["¿Cómo elijo mi talla?","Al tocar un producto eliges tu talla antes de agregarlo. Si tienes dudas, te ayudamos por WhatsApp."],["¿Cómo hago mi pedido?","Agrega productos al carrito, escribe tu nombre y distrito y toca “Pedir por WhatsApp”."],["¿Qué medios de pago aceptan?","Yape, Plin y transferencia."]];
+
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const money = n => "S/ " + Math.round(n).toLocaleString("es-PE");
+  const byId = id => PRODUCTS.find(p => p.id === id);
+  const pct = p => p.before > p.price ? Math.round((1 - p.price / p.before) * 100) : 0;
+  const was = p => pct(p) ? `<s title="Última venta">${money(p.before)}</s>` : "";
+  const condTxt = p => p.cond === "re" ? "Reacondicionado y verificado" : "Nuevo y verificado";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- Contenido fijo ----------
+  $("#mtrack").innerHTML = Array(2).fill(["100% Original","✦","Sneakers","✦","Streetwear","✦","Celulares","✦","Consolas","✦","Garantía doble","✦"].map(t => `<span>${t}</span>`).join("")).join("");
+  $("#htrack").insertAdjacentHTML("beforeend", PRODUCTS.filter(p => p.drop).map((p,i) => `
+    <article class="dcard" style="background:${DROPBG[i % DROPBG.length]}">
+      <div class="num">0${i+1}</div>
+      <div class="art">${art(p)}</div>
+      <h3>${p.name}</h3><p>${p.desc}</p>
+      <div class="drow"><b>${money(p.price)}</b>${was(p)}<button class="dbtn open-btn" data-id="${p.id}">Ver</button></div>
+    </article>`).join(""));
+  $("#steps").innerHTML = STEPS.map((s,i) => `<div class="step rv"><div class="n">0${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+  $$(".fimg").forEach(el => el.innerHTML = `<div class="fphoto"><img src="img/${el.dataset.img}.jpg" alt=""></div>`);
+  $("#faqs").innerHTML = FAQS.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+
+  // ---------- Estado guardado ----------
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch(e) { return d; } };
+  const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
+  let cart = load("dt-cart2", {}), favs = load("dt-favs", []);
+  let cat = "todo", query = "", cond = "", order = "pop", shown = 12;
+
+  // ---------- Categorías ----------
+  function renderCats(){
+    $("#cats").innerHTML = CATS.map(([k,label,img]) => {
+      const n = k === "todo" ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === k).length;
+      return `<button class="cat" data-cat="${k}" aria-pressed="${k === cat}"><span class="cimg"><img src="img/${img}.jpg" alt=""></span>${label}<small>${n} productos</small></button>`;
+    }).join("");
+  }
+  $("#cats").addEventListener("click", e => {
+    const b = e.target.closest(".cat"); if (!b) return;
+    cat = b.dataset.cat; shown = 12; renderCats(); renderGrid();
+  });
+
+  // ---------- Grilla ----------
+  function tilt(el){
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
+    });
+    el.addEventListener("pointerleave", () => el.style.transform = "");
+  }
+  function list(){
+    let l = PRODUCTS.filter(p => (cat === "todo" || p.cat === cat) && (!cond || p.cond === cond) && (p.name + " " + p.cat).toLowerCase().includes(query));
+    if (order === "asc") l.sort((a,b) => a.price - b.price);
+    else if (order === "desc") l.sort((a,b) => b.price - a.price);
+    else if (order === "fav") l.sort((a,b) => favs.includes(b.id) - favs.includes(a.id));
+    return l;
+  }
+  function renderGrid(){
+    const l = list();
+    $("#grid").innerHTML = l.length ? l.slice(0, shown).map(p => `
+      <article class="card">
+        <div style="position:relative">
+          <button class="pic open-btn" data-id="${p.id}" aria-label="Ver ${p.name}">${art(p)}</button>
+          ${pct(p) ? `<span class="off">-${pct(p)}%</span>` : ""}
+          <button class="fav" data-fav="${p.id}" aria-pressed="${favs.includes(p.id)}" aria-label="Favorito">${favs.includes(p.id) ? HEART_ON : HEART}</button>
+          ${p.express ? '<span class="badge">⚡ Envío exprés</span>' : ""}
+        </div>
+        <h3>${p.name}</h3>
+        <div class="cond ${p.cond === "re" ? "re" : ""}">${condTxt(p)}</div>
+        <div class="price"><b>${money(p.price)}</b>${was(p)}</div>
+        <button class="add ${p.sizes.length ? "open-btn" : "add-btn"}" data-id="${p.id}">${p.sizes.length ? "Elegir talla" : "Agregar al carrito"}</button>
+      </article>`).join("") : `<p class="empty">No encontramos productos con esa búsqueda.</p>`;
+    $("#more").style.display = l.length > shown ? "" : "none";
+    if (!reduce && matchMedia("(hover:hover)").matches) $$(".card").forEach(tilt);
+    if (window.gsap && !reduce) gsap.fromTo(".card", {y:24, opacity:0}, {y:0, opacity:1, duration:.5, stagger:.03, ease:"power3.out", clearProps:"transform,opacity"});
+  }
+  $("#moreBtn").addEventListener("click", () => { shown += 12; renderGrid(); });
+  $("#q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); shown = 12; renderGrid(); });
+  $("#cond").addEventListener("change", e => { cond = e.target.value; shown = 12; renderGrid(); });
+  $("#sort").addEventListener("change", e => { order = e.target.value; renderGrid(); });
+
+  // ---------- Vista rápida con tallas ----------
+  let current = null, size = "";
+  function openModal(id){
+    const p = byId(id); if (!p) return;
+    current = p; size = "";
+    $("#mpic").innerHTML = art(p);
+    $("#mcond").textContent = condTxt(p);
+    $("#mcond").className = "cond " + (p.cond === "re" ? "re" : "");
+    $("#mtitle").textContent = p.name;
+    $("#mprice").innerHTML = `<b>${money(p.price)}</b>${was(p)}`;
+    $("#mdesc").textContent = p.desc;
+    $("#msizes").innerHTML = p.sizes.length ? `<div class="slabel">Talla <span id="spick">elige una</span></div><div class="sizes">${p.sizes.map(s => `<button data-size="${s}" aria-pressed="false">${s}</button>`).join("")}</div>` : "";
+    $("#modal").classList.add("on"); $("#modal").setAttribute("aria-hidden","false");
+    $("#mclose").focus();
+  }
+  const closeModal = () => { $("#modal").classList.remove("on"); $("#modal").setAttribute("aria-hidden","true"); };
+  $("#msizes").addEventListener("click", e => {
+    const b = e.target.closest("[data-size]"); if (!b) return;
+    size = b.dataset.size;
+    $$("#msizes [data-size]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("#spick").textContent = size;
+  });
+  $("#madd").addEventListener("click", () => {
+    if (current.sizes.length && !size){ toast("Elige tu talla primero"); return; }
+    addToCart(current.id, size); closeModal();
+  });
+  $("#mclose").addEventListener("click", closeModal);
+  $("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+
+  // ---------- Carrito ----------
+  function addToCart(id, sz){
+    const key = id + "|" + (sz || "");
+    cart[key] = (cart[key] || 0) + 1; store("dt-cart2", cart); renderCart();
+    toast(byId(id).name + (sz ? " · talla " + sz : "") + " agregado ✓");
+  }
+  function renderCart(){
+    const keys = Object.keys(cart).filter(k => byId(k.split("|")[0]));
+    const P = k => byId(k.split("|")[0]), S = k => k.split("|")[1];
+    const total = keys.reduce((s,k) => s + cart[k] * P(k).price, 0);
+    $("#count").textContent = keys.reduce((s,k) => s + cart[k], 0);
+    $("#total").textContent = money(total);
+    $("#items").innerHTML = keys.length ? keys.map(k => { const p = P(k); return `
+      <div class="item"><div class="thumb" style="background:#eceef3">${art(p)}</div>
+        <div><h3>${p.name}</h3><small>${S(k) ? "Talla " + S(k) + " · " : ""}${money(p.price)} c/u</small>
+          <div class="qty"><button data-dec="${k}" aria-label="Quitar uno">−</button><b>${cart[k]}</b><button data-inc="${k}" aria-label="Agregar uno">+</button></div></div>
+        <button class="rm" data-rm="${k}">Quitar</button></div>`; }).join("") : `<p class="vacio">Tu carrito está vacío.</p>`;
+    const wa = $("#wa");
+    if (!keys.length){ wa.setAttribute("aria-disabled","true"); wa.href = "#"; return; }
+    const nombre = $("#nombre").value.trim(), distrito = $("#distrito").value.trim();
+    const msg = `¡Hola Drip & Tech! 👋 Quiero hacer este pedido:\n\n` + keys.map(k => `• ${cart[k]} x ${P(k).name}${S(k) ? " (talla " + S(k) + ")" : ""} - ${money(P(k).price * cart[k])}`).join("\n") +
+      `\n\nTotal: ${money(total)}` + (nombre ? `\nNombre: ${nombre}` : "") + (distrito ? `\nDistrito: ${distrito}` : "");
+    wa.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    wa.setAttribute("aria-disabled","false");
+  }
+
+  let tt;
+  const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 1900); };
+  const openCart = on => { $("#drawer").classList.toggle("on", on); $("#shade").classList.toggle("on", on); $("#drawer").setAttribute("aria-hidden", !on); if (on) $("#closeCart").focus(); };
+
+  document.addEventListener("click", e => {
+    const o = e.target.closest(".open-btn"); if (o){ openModal(o.dataset.id); return; }
+    const f = e.target.closest("[data-fav]");
+    if (f){ const id = f.dataset.fav; favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id]; store("dt-favs", favs);
+      f.setAttribute("aria-pressed", favs.includes(id)); f.innerHTML = favs.includes(id) ? HEART_ON : HEART; return; }
+    const b = e.target.closest(".add-btn"); if (!b) return;
+    addToCart(b.dataset.id, "");
+    const old = b.textContent; b.textContent = "¡Agregado!"; b.classList.add("ok");
+    setTimeout(() => { b.textContent = old; b.classList.remove("ok"); }, 1000);
+  });
+  $("#items").addEventListener("click", e => {
+    const t = e.target;
+    if (t.dataset.inc) cart[t.dataset.inc]++;
+    else if (t.dataset.dec){ if (--cart[t.dataset.dec] < 1) delete cart[t.dataset.dec]; }
+    else if (t.dataset.rm) delete cart[t.dataset.rm];
+    else return;
+    store("dt-cart2", cart); renderCart();
+  });
+  ["#nombre","#distrito"].forEach(s => $(s).addEventListener("input", renderCart));
+  $("#openCart").addEventListener("click", () => openCart(true));
+  $("#closeCart").addEventListener("click", () => openCart(false));
+  $("#shade").addEventListener("click", () => openCart(false));
+  document.addEventListener("keydown", e => { if (e.key === "Escape"){ openCart(false); closeModal(); } });
+
+  renderCats();
+  renderCart();
+
+  // ---------- Escena 3D (Three.js) ----------
+  const state = {x:2.3, y:0, rot:0, s:1, o:1};
+  let mx = 0, my = 0;
+  addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+
+  function initGL(){
+    const fail = () => document.documentElement.classList.add("nogl");
+    if (!window.THREE) return fail();
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({canvas:$("#gl"), antialias:true, alpha:true, powerPreference:"high-performance"}); } catch(e) { return fail(); }
+    if (!renderer.getContext()) return fail();
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.physicallyCorrectLights = true;
+
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(32, 1, .1, 100); cam.position.set(0, 0, 10);
+
+    // --- Estudio fotográfico virtual: reflejos realistas (softboxes) ---
+    const studio = new THREE.Scene();
+    studio.background = new THREE.Color(0x0a0a0d);
+    const softbox = (w, h, color, intensity, pos, look) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(intensity), side:THREE.DoubleSide}));
+      m.position.set(...pos); m.lookAt(...look); studio.add(m);
+    };
+    softbox(10, 3, 0xffffff, 3.2, [0, 7, 2], [0, 0, 0]);     // luz principal arriba
+    softbox(3, 8, 0xffffff, 1.6, [-7, 1, 3], [0, 0, 0]);     // lateral izquierda
+    softbox(3, 8, 0xffffff, 1.2, [7, 0, 4], [0, 0, 0]);      // lateral derecha
+    softbox(6, 2, 0xff7a1a, 1.6, [-4, -5, -3], [0, 0, 0]);   // acento naranja (marca)
+    softbox(5, 2, 0x4f7cff, 1.2, [5, 3, -6], [0, 0, 0]);     // acento azul
+    softbox(12, 12, 0x15151a, 1, [0, -8, 0], [0, 0, 0]);     // piso
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(studio, .035).texture;
+
+    const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 6, 6); scene.add(key);
+    const rimO = new THREE.SpotLight(0xff7a1a, 60, 30, .6, .8); rimO.position.set(-5, -2, -3); scene.add(rimO);
+    const rimB = new THREE.SpotLight(0x6f8cff, 40, 30, .6, .8); rimB.position.set(5, 3, -4); scene.add(rimB);
+
+    // --- Materiales ---
+    const alu = new THREE.MeshPhysicalMaterial({color:0x2b2d33, metalness:1, roughness:.32, clearcoat:.4, clearcoatRoughness:.25});   // aluminio anodizado
+    const steel = new THREE.MeshPhysicalMaterial({color:0xe6e8ee, metalness:1, roughness:.12});                                      // acero pulido
+    const knit = new THREE.MeshStandardMaterial({color:0x2a2b30, roughness:.85, metalness:0});                                       // malla textil
+    const foam = new THREE.MeshStandardMaterial({color:0x17181c, roughness:.95, metalness:0});                                       // almohadilla
+    const mesh = new THREE.MeshStandardMaterial({color:0x101114, roughness:.7, metalness:.2});                                       // tela interior
+    const accent = new THREE.MeshStandardMaterial({color:0xff7a1a, emissive:0xff5a10, emissiveIntensity:.6, roughness:.4});
+
+    // Textura de malla para la diadema y el interior (tejido fino)
+    const weave = (() => {
+      const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d");
+      g.fillStyle = "#808080"; g.fillRect(0, 0, 64, 64);
+      g.fillStyle = "#b0b0b0"; for (let y = 0; y < 64; y += 4) for (let x = (y / 4) % 2 * 2; x < 64; x += 4) g.fillRect(x, y, 2, 2);
+      const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+    })();
+    const knitMap = weave.clone(); knitMap.needsUpdate = true; knitMap.repeat.set(40, 2); knit.bumpMap = knitMap; knit.bumpScale = .012;
+    const meshMap = weave.clone(); meshMap.needsUpdate = true; meshMap.repeat.set(10, 10); mesh.bumpMap = meshMap; mesh.bumpScale = .01;
+
+    const hp = new THREE.Group();
+
+    // --- Diadema: estructura de acero + malla textil (curvas suaves) ---
+    const arc = (rx, ry, y0) => new THREE.CatmullRomCurve3(Array.from({length:25}, (_, i) => {
+      const a = Math.PI * i / 24; return new THREE.Vector3(Math.cos(a) * rx, y0 + Math.sin(a) * ry, 0);
+    }));
+    const frame = new THREE.Mesh(new THREE.TubeGeometry(arc(1.62, 1.75, .35), 200, .055, 20), steel); hp.add(frame);
+    const canopy = new THREE.Mesh(new THREE.TubeGeometry(arc(1.5, 1.6, .3), 200, .085, 28), knit);
+    canopy.scale.z = 2.6; hp.add(canopy);
+
+    [-1, 1].forEach(side => {
+      const cup = new THREE.Group();
+
+      // Carcasa: perfil torneado con bordes redondeados (forma ovalada)
+      const prof = [[0,-.30],[.40,-.30],[.52,-.28],[.58,-.22],[.61,-.12],[.62,0],[.61,.12],[.58,.20],[.52,.25],[.40,.27],[0,.27]]
+        .map(([r, y]) => new THREE.Vector2(r, y));
+      const shell = new THREE.Mesh(new THREE.LatheGeometry(prof, 96), alu);
+      shell.rotation.z = Math.PI / 2; shell.scale.set(1.28, 1, 1); cup.add(shell);
+
+      // Detalle exterior: anillo pulido y logotipo genérico
+      const bezel = new THREE.Mesh(new THREE.TorusGeometry(.5, .012, 12, 96), steel);
+      bezel.rotation.y = Math.PI / 2; bezel.scale.set(1, 1.28, 1); bezel.position.x = side * .275; cup.add(bezel);
+      const dot = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, .02, 32), accent);
+      dot.rotation.z = Math.PI / 2; dot.position.set(side * .282, -.42, 0); cup.add(dot);
+
+      // Almohadilla de espuma con tela interior
+      const pad = new THREE.Mesh(new THREE.TorusGeometry(.43, .16, 40, 96), foam);
+      pad.rotation.y = Math.PI / 2; pad.scale.set(1, 1.3, 1.25); pad.position.x = -side * .36; cup.add(pad);
+      const inner = new THREE.Mesh(new THREE.CircleGeometry(.44, 64), mesh);
+      inner.rotation.y = -side * Math.PI / 2; inner.scale.set(1, 1.3, 1); inner.position.x = -side * .33; cup.add(inner);
+
+      // Brazo / horquilla de acero que une la carcasa con la diadema
+      const yoke = new THREE.Mesh(new THREE.TorusGeometry(.66, .035, 16, 64, Math.PI), steel);
+      yoke.rotation.y = Math.PI / 2; yoke.scale.set(1, 1.05, 1); yoke.position.set(0, 0, 0); cup.add(yoke);
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .5, 24), steel);
+      stem.position.set(0, .9, 0); cup.add(stem);
+      const hinge = new THREE.Mesh(new THREE.SphereGeometry(.075, 24, 16), alu);
+      hinge.position.set(0, .66, 0); cup.add(hinge);
+
+      cup.position.set(side * 1.62, -.75, 0);
+      hp.add(cup);
+    });
+    hp.rotation.set(.18, -.55, 0);
+    hp.scale.setScalar(.92);
+    scene.add(hp);
+
+    // --- Sombra de contacto suave bajo el producto ---
+    const shadowTex = (() => {
+      const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d");
+      const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+      r.addColorStop(0, "rgba(0,0,0,.55)"); r.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c);
+    })();
+    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.4), new THREE.MeshBasicMaterial({map:shadowTex, transparent:true, depthWrite:false}));
+    shadow.rotation.x = -Math.PI / 2 + .25; scene.add(shadow);
+
+    // --- Partículas de polvo de luz (sutiles) ---
+    const N = 260, pos = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++){ pos[i*3] = (Math.random() - .5) * 18; pos[i*3+1] = (Math.random() - .5) * 12; pos[i*3+2] = (Math.random() - .5) * 6 - 3; }
+    const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(pg, new THREE.PointsMaterial({color:0xffc79a, size:.025, transparent:true, opacity:.45, depthWrite:false}));
+    scene.add(pts);
+
+    function size(){ const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+    size(); addEventListener("resize", size);
+
+    const cur = {x:2.3, y:0, rot:0, s:1};
+    const clock = new THREE.Clock();
+    (function loop(){
+      const t = clock.getElapsedTime();
+      const narrow = innerWidth < 760;
+      const k = .07;
+      cur.x += ((narrow ? 0 : state.x) - cur.x) * k;
+      cur.y += (state.y - cur.y) * k;
+      cur.rot += (state.rot - cur.rot) * k;
+      cur.s += (state.s * (narrow ? .72 : 1) - cur.s) * k;
+      const float = reduce ? 0 : Math.sin(t * 1.1) * .1;
+      hp.position.set(cur.x, cur.y + float + (narrow ? 1.4 : .25), 0);
+      hp.scale.setScalar(.92 * cur.s);
+      hp.rotation.y = -.55 + cur.rot + mx * .5 + (reduce ? 0 : Math.sin(t * .45) * .12);
+      hp.rotation.x = .18 + my * .3;
+      hp.rotation.z = reduce ? 0 : Math.sin(t * .7) * .03;
+      shadow.position.set(cur.x, hp.position.y - 2.2 * cur.s - float * .5, .3);
+      shadow.scale.setScalar(cur.s * (1 - float * .8));
+      shadow.material.opacity = Math.max(0, 1 - Math.abs(cur.y) * .5);
+      pts.rotation.y = t * .015 + mx * .08; pts.rotation.x = my * .04;
+      renderer.domElement.style.opacity = state.o;
+      renderer.render(scene, cam);
+      requestAnimationFrame(loop);
+    })();
+  }
+  initGL();
+
+  // ---------- Animaciones (GSAP + scroll suave) ----------
+  if (window.gsap && window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    document.documentElement.classList.add("anim");
+
+    if (!reduce && window.Lenis){
+      const lenis = new Lenis({lerp:.09, smoothWheel:true});
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+      $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => { const el = $(a.getAttribute("href")); if (el){ e.preventDefault(); lenis.scrollTo(el, {offset:-20}); } }));
+    }
+
+    // Títulos que aparecen palabra por palabra
+    $$(".split").forEach(h => {
+      h.innerHTML = h.innerHTML.split("<br>").map(l => l.trim().split(" ").map(w => `<span class="line" style="display:inline-block"><span>${w}&nbsp;</span></span>`).join("")).join("<br>");
+      if (!reduce) gsap.from(h.querySelectorAll(".line>span"), {yPercent:110, duration:1, ease:"power4.out", stagger:.06, scrollTrigger:{trigger:h, start:"top 85%"}});
+    });
+    if (!reduce) $$(".rv").forEach(el => gsap.from(el, {y:30, opacity:0, duration:.9, ease:"power3.out", scrollTrigger:{trigger:el, start:"top 90%"}}));
+
+    // Recorrido del objeto 3D con el scroll
+    const feats = $$(".feat");
+    const tl = gsap.timeline({scrollTrigger:{trigger:"#inicio", start:"top top", endTrigger:feats[1], end:"bottom center", scrub:1}});
+    tl.to(state, {x:2.4, y:-.2, rot:Math.PI * .9, s:1.15, duration:1})
+      .to(state, {x:-2.3, y:0, rot:Math.PI * 2.1, s:1.05, duration:1})
+      .to(state, {x:0, y:2.5, s:.6, duration:.6});
+    gsap.to(state, {o:0, scrollTrigger:{trigger:"#drops", start:"top 80%", end:"top 20%", scrub:true}});
+
+    // Paneles horizontales
+    const track = $("#htrack");
+    gsap.to(track, {
+      x: () => -(track.scrollWidth - innerWidth),
+      ease:"none",
+      scrollTrigger:{trigger:"#drops", pin:"#hpin", start:"top top", end:() => "+=" + (track.scrollWidth - innerWidth), scrub:1, invalidateOnRefresh:true}
+    });
+    if (!reduce) $$(".dcard .art svg").forEach(svg => gsap.fromTo(svg, {rotate:-14, scale:.85}, {rotate:10, scale:1.05, ease:"none", scrollTrigger:{trigger:"#drops", start:"top top", end:() => "+=" + (track.scrollWidth - innerWidth), scrub:true}}));
+  }
+
+  renderGrid();
+}
+</script>
+</body>
+</html>

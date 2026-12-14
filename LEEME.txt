@@ -1,0 +1,18 @@
+DRIP & TECH - Tienda web
+
+Cómo abrirla:
+  Descomprime la carpeta y abre index.html con tu navegador (Chrome recomendado).
+  Necesitas internet: las fuentes, el 3D y las animaciones se cargan desde la web.
+  Mantén la carpeta img/ junto a index.html (ahí están las fotos de los productos).
+
+Qué cambiar (dentro de index.html, en el <script> del final):
+  const WHATSAPP = "51999999999"   -> tu número con 51 adelante, sin + ni espacios
+  const TC = 3.43                  -> tipo de cambio del dólar
+  const PRODUCTS = [ P(...), ... ] -> tus productos (precio en dólares)
+
+Fotos:
+  Cada foto se llama como el código del producto (ej. img/z1.jpg).
+  Para cambiar una foto, reemplaza el archivo con el mismo nombre.
+
+Subirla a internet gratis:
+  GitHub Pages, Netlify o Vercel (sube la carpeta completa).
